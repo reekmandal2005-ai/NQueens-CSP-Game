@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://nqueens-csp-backend.onrender.com";
 
 const board = document.getElementById("board");
 const boardSize = document.getElementById("board-size");
