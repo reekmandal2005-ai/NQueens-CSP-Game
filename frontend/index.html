@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REEK MANDAL | N-QUEENS CSP CHALLENGE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>♛ N-Queens Challenge</h1>
+            <p class="developer">DEVELOPED BY REEK MANDAL</p>
+            <p class="project-info">2ND YEAR 3RD SEMESTER PROJECT | NARULA INSTITUTE OF TECHNOLOGY</p>
+            <p>AI Powered Constraint Satisfaction Game</p>
+        </div>
+        
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Master the Queen's Puzzle</h2>
+            <p>
+                Place N queens on the chessboard so that no two queens
+                attack each other. Challenge yourself or let AI solve it!
+            </p>
+        </section>
+
+        <section class="game-layout">
+
+            <aside class="thinking-card">
+            <div class="csp-explanation-message">
+                <div class="explanation-heading">
+                    <span>✦</span>
+                    <strong>AI THINKING PROCESS</strong>
+                    <span class="explanation-tag">STEP BY STEP</span>
+                </div>
+                <p id="csp-message">
+                    Start Animate AI to see how the solver evaluates positions,
+                    checks constraints and performs backtracking.
+                </p>
+            </div>
+            </aside>
+
+            <div class="board-card">
+                <div class="board-heading">
+                    <h2>Chessboard</h2>
+                    <span id="queen-count">0 / 4 Queens</span>
+                </div>
+
+                <div id="board" class="board"></div>
+
+                <p id="game-status" class="status">
+                    Place your queens on the board.
+                </p>
+            </div>
+
+            <aside class="controls-card">
+                <h2>Game Controls</h2>
+
+                <label for="board-size">Board Size</label>
+                <select id="board-size">
+                    <option value="4">4 × 4</option>
+                    <option value="5">5 × 5</option>
+                    <option value="6">6 × 6</option>
+                    <option value="7">7 × 7</option>
+                    <option value="8" selected>8 × 8</option>
+                    <option value="9">9 × 9</option>
+                    <option value="10">10 × 10</option>
+                    <option value="11">11 × 11</option>
+                    <option value="12">12 × 12</option>
+                </select>
+
+                <button id="solve-btn" class="primary-btn">
+                    ♛ AI Solve
+                </button>
+
+                <div class="animation-controls">
+                    <h3>AI Visualization</h3>
+
+                    <button id="animate-btn" class="primary-btn">
+                        ▶ Animate AI
+                    </button>
+
+                    <button id="pause-btn" class="secondary-btn" disabled>
+                        ⏸ Pause
+                    </button>
+
+                    <button id="step-btn" class="secondary-btn" disabled>
+                        ⏭ Next Step
+                    </button>
+
+                    <p id="animation-status" class="animation-status">
+                        Ready to visualize CSP decisions.
+                    </p>
+
+                    <p class="step-counter">
+                        Step: <strong id="step-count">0 / 0</strong>
+                    </p>
+                </div>
+
+                <button id="check-btn" class="secondary-btn">
+                    Check My Solution
+                </button>
+
+                <button id="reset-btn" class="secondary-btn">
+                    ↻ Restart Game
+                </button>
+
+                <div class="stats">
+                    <h3>AI Statistics</h3>
+                    <p>Backtracks: <strong id="backtracks">0</strong></p>
+                    <p>Nodes explored: <strong id="nodes">0</strong></p>
+                    <p>Algorithm: <strong>MRV + Backtracking</strong></p>
+                </div>
+            </aside>
+
+        </section>
+
+
+
+        <section class="csp-explanation">
+            <div class="csp-header">
+                <div>
+                    <span class="csp-eyebrow">ARTIFICIAL INTELLIGENCE ENGINE</span>
+                    <h2>🧠 Live CSP Analysis</h2>
+                    <p>Watch how the AI makes decisions to solve the N-Queens puzzle.</p>
+                </div>
+                <div class="csp-live">
+                    <span class="live-dot"></span> LIVE ANALYSIS
+                </div>
+            </div>
+
+            <div class="savage-mode-control">
+                <span class="savage-label">🤖 AI PERSONALITY</span>
+                <button id="professional-mode" class="personality-btn active">
+                    🎓 Professional
+                </button>
+                <button id="savage-mode" class="personality-btn">
+                    🔥 Savage Mode
+                </button>
+            </div>
+
+            <div class="csp-grid">
+                <div class="csp-info variable-card">
+                    <span class="csp-icon">▦</span>
+                    <span class="csp-label">01 / VARIABLE</span>
+                    <strong id="csp-variable">Waiting...</strong>
+                    <p>The row currently selected by the AI.</p>
+                </div>
+
+                <div class="csp-info decision-card">
+                    <span class="csp-icon">♛</span>
+                    <span class="csp-label">02 / DECISION</span>
+                    <strong id="csp-decision">Waiting...</strong>
+                    <p>The current queen placement decision.</p>
+                </div>
+
+                <div class="csp-info constraint-card">
+                    <span class="csp-icon">◇</span>
+                    <span class="csp-label">03 / CONSTRAINT</span>
+                    <strong id="csp-constraint">No conflicts allowed</strong>
+                    <p>Column and diagonal restrictions.</p>
+                </div>
+
+                <div class="csp-info algorithm-card">
+                    <span class="csp-icon">⌘</span>
+                    <span class="csp-label">04 / ALGORITHM</span>
+                    <strong>MRV + Backtracking</strong>
+                    <p>Select variables and explore valid assignments.</p>
+                </div>
+            </div>
+
+
+
+            <div class="csp-footer creator-branding">
+    <span class="creator-name">REEK MANDAL</span>
+    <span class="creator-role">CREATOR &amp; DEVELOPER</span>
+    <span class="creator-project">N-QUEENS CSP GAME</span>
+</div>
+        </section>
+
+
+        <section class="instructions">
+            <h2>How to Play</h2>
+            <ul>
+                <li>Choose your board size.</li>
+                <li>Click a square to place a queen.</li>
+                <li>Only one queen is allowed in each row.</li>
+                <li>No two queens can share a column or diagonal.</li>
+                <li>Use AI Solve to see the CSP algorithm work.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        © REEK MANDAL | N-QUEENS CSP CHALLENGE
+    </footer>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

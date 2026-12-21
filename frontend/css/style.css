@@ -1,0 +1,942 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b1020;
+    --panel: #151d32;
+    --panel-light: #1d2942;
+    --text: #f1f5f9;
+    --muted: #9caec8;
+    --accent: #8b5cf6;
+    --accent-light: #a78bfa;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #10182b;
+    border-bottom: 1px solid #26334d;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.creator {
+    color: var(--accent-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 35px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.intro h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin-bottom: 12px;
+}
+
+.intro p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.board-card,
+.controls-card,
+.instructions {
+    background: var(--panel);
+    border: 1px solid #26334d;
+    border-radius: 18px;
+    padding: 23px;
+}
+
+.board-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.board-heading h2,
+.controls-card h2 {
+    font-size: 18px;
+}
+
+#queen-count {
+    color: var(--accent-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    margin: auto;
+    border: 5px solid #374151;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    cursor: pointer;
+    font-size: clamp(17px, 4vw, 35px);
+    transition: background 0.15s ease;
+    user-select: none;
+}
+
+.cell.light {
+    background: #eee4d1;
+    color: #172033;
+}
+
+.cell.dark {
+    background: #8b7355;
+    color: white;
+}
+
+.cell:hover {
+    box-shadow: inset 0 0 0 3px var(--accent-light);
+}
+
+.cell.queen {
+    background: #c4b5fd;
+    color: #312e81;
+}
+
+.cell.conflict {
+    background: #fca5a5;
+    color: #7f1d1d;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -3px;
+    z-index: 1;
+}
+
+.status {
+    margin-top: 18px;
+    padding: 12px;
+    background: var(--panel-light);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.status.success {
+    color: #86efac;
+}
+
+.status.error {
+    color: #fca5a5;
+}
+
+.controls-card h2 {
+    margin-bottom: 23px;
+}
+
+.controls-card label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #384763;
+    background: var(--panel-light);
+    color: white;
+    margin-bottom: 17px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 11px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.secondary-btn {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid #384763;
+}
+
+.stats {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 11px;
+    background: var(--panel-light);
+}
+
+.stats h3 {
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.stats p {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.stats strong {
+    color: var(--accent-light);
+    text-align: right;
+}
+
+.instructions {
+    margin-top: 22px;
+}
+
+.instructions h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.instructions ul {
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #26334d;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 720px) {
+    .header {
+        padding: 18px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .board-card,
+    .controls-card,
+    .instructions {
+        padding: 15px;
+    }
+}
+
+/* Creator branding - Reek Mandal */
+.developer {
+    color: #22D3EE;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.project-info {
+    color: #C084FC;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+footer {
+    color: #C084FC;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 20px;
+}
+
+/* CSP animation panel */
+.animation-controls {
+    margin-top: 20px;
+    padding: 14px;
+    background: #202c46;
+    border: 1px solid #34435f;
+    border-radius: 12px;
+}
+
+.animation-controls h3 {
+    margin: 0 0 12px;
+    color: #c084fc;
+}
+
+.animation-status {
+    color: #22d3ee;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0 5px;
+}
+
+.step-counter {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.step-counter strong {
+    color: #c084fc;
+}
+
+.animation-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ===== PREMIUM LIVE CSP DASHBOARD FIX ===== */
+
+section.csp-explanation {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 32px 0 !important;
+    padding: 28px !important;
+    background: linear-gradient(135deg, #17243c, #101a2d) !important;
+    border: 1px solid #344663 !important;
+    border-radius: 20px !important;
+    color: #f1f5f9;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.csp-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.csp-eyebrow {
+    color: #22d3ee !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.csp-header h2 {
+    color: #f8fafc !important;
+    font-size: 25px !important;
+    margin: 9px 0 !important;
+}
+
+.csp-header p {
+    color: #a9bad0 !important;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.csp-live {
+    padding: 9px 13px;
+    background: #143b35;
+    border: 1px solid #285c50;
+    border-radius: 30px;
+    color: #6ee7b7 !important;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #34d399;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 10px #34d399;
+}
+
+.csp-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px !important;
+}
+
+.csp-info {
+    display: block !important;
+    padding: 19px 16px !important;
+    background: #1d2c44 !important;
+    border: 1px solid #354964 !important;
+    border-top: 3px solid #64748b !important;
+    border-radius: 13px !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.variable-card { border-top-color: #38bdf8 !important; }
+.decision-card { border-top-color: #a78bfa !important; }
+.constraint-card { border-top-color: #fbbf24 !important; }
+.algorithm-card { border-top-color: #34d399 !important; }
+
+.csp-icon {
+    display: block;
+    color: #e2e8f0 !important;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.csp-label {
+    display: block;
+    color: #91a4bf !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+}
+
+.csp-info strong {
+    display: block;
+    color: #ffffff !important;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.csp-info p {
+    color: #a9b9cf !important;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 10px 0 0;
+}
+
+.csp-explanation-message {
+    display: block !important;
+    margin-top: 19px !important;
+    padding: 21px !important;
+    background: linear-gradient(110deg, #192f4a, #222644) !important;
+    border: 1px solid #3b4e6d !important;
+    border-left: 4px solid #22d3ee !important;
+    border-radius: 13px !important;
+}
+
+.explanation-heading {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.explanation-heading strong {
+    color: #67e8f9 !important;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.explanation-heading > span:first-child {
+    color: #22d3ee !important;
+    font-size: 20px;
+}
+
+.explanation-tag {
+    margin-left: auto;
+    padding: 5px 9px;
+    background: #30345a;
+    border-radius: 20px;
+    color: #c4b5fd !important;
+    font-size: 9px;
+}
+
+.csp-explanation-message p {
+    color: #e2e8f0 !important;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.csp-footer {
+    display: flex !important;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #34445e;
+    color: #8da0ba !important;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+    .csp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    section.csp-explanation {
+        padding: 17px !important;
+    }
+
+    .csp-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .csp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reek Mandal - AI project creator branding */
+section.csp-explanation .creator-branding {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    margin-top: 24px;
+    padding: 22px 10px 8px;
+    border-top: 1px solid #344663;
+}
+
+section.csp-explanation .creator-name {
+    color: #22d3ee !important;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1.4;
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+}
+
+section.csp-explanation .creator-role {
+    color: #c084fc !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+section.csp-explanation .creator-project {
+    color: #94a3b8 !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 520px) {
+    section.csp-explanation .creator-name {
+        font-size: 22px;
+    }
+}
+
+/* ===== AI PERSONALITY MODE SWITCH ===== */
+
+.savage-mode-control {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.savage-label {
+    width: 100%;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.savage-mode-control .personality-btn {
+    width: auto !important;
+    min-width: 155px;
+    padding: 11px 20px !important;
+    margin: 0 !important;
+    border: 1px solid #475569 !important;
+    border-radius: 12px !important;
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.savage-mode-control .personality-btn:hover {
+    transform: translateY(-2px);
+    border-color: #22d3ee !important;
+    background: #263b55 !important;
+}
+
+.savage-mode-control .personality-btn.active {
+    background: linear-gradient(135deg, #164e63, #312e81) !important;
+    border-color: #22d3ee !important;
+    color: #67e8f9 !important;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.18);
+}
+
+.savage-mode-control #savage-mode.active {
+    background: linear-gradient(135deg, #7c2d12, #581c87) !important;
+    border-color: #fb923c !important;
+    color: #fed7aa !important;
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.2);
+}
+
+
+/* ===== PREMIUM AI THINKING COMMAND CENTER ===== */
+
+.csp-explanation {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Put the thinking panel above the CSP cards */
+.csp-explanation .csp-header {
+    order: 0;
+}
+
+.csp-explanation .csp-explanation-message {
+    order: 1;
+}
+
+.csp-explanation .csp-grid {
+    order: 2;
+}
+
+.csp-explanation .creator-branding {
+    order: 3;
+}
+
+/* Large AI explanation panel */
+.csp-explanation .csp-explanation-message {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 22px 0 !important;
+    padding: 30px 32px !important;
+    min-height: 155px;
+    border: 1px solid rgba(34, 211, 238, 0.55) !important;
+    border-left: 5px solid #22d3ee !important;
+    border-radius: 18px !important;
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(124, 58, 237, 0.22), transparent 55%),
+        linear-gradient(125deg, #172b49, #202344 75%, #172b49) !important;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        0 0 24px rgba(34, 211, 238, 0.09) !important;
+    transition: all 0.3s ease;
+}
+
+.csp-explanation .csp-explanation-message:hover {
+    border-color: #67e8f9 !important;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.16) !important;
+    transform: translateY(-2px);
+}
+
+.csp-explanation .explanation-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.csp-explanation .explanation-heading strong {
+    color: #67e8f9 !important;
+    font-size: 15px !important;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.csp-explanation .explanation-heading > span:first-child {
+    font-size: 25px;
+}
+
+.csp-explanation .explanation-tag {
+    margin-left: auto;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.csp-explanation #csp-message {
+    color: #e2e8f0 !important;
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+    font-weight: 500;
+    max-width: 100%;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .csp-explanation .csp-explanation-message {
+        padding: 22px 18px !important;
+    }
+
+    .csp-explanation #csp-message {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+    }
+}
+
+
+/* ===== AI THINKING PANEL: TOP POSITION ===== */
+
+.csp-explanation {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.csp-explanation .csp-explanation-message {
+    order: -1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 26px !important;
+}
+
+.csp-explanation .csp-header {
+    order: 0 !important;
+}
+
+.csp-explanation .savage-mode-control {
+    order: 1 !important;
+}
+
+.csp-explanation .csp-grid {
+    order: 2 !important;
+}
+
+.csp-explanation .creator-branding {
+    order: 3 !important;
+}
+
+
+/* ===== AI THINKING PANEL: TOP POSITION ===== */
+
+.csp-explanation {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.csp-explanation .csp-explanation-message {
+    order: -1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 26px !important;
+}
+
+.csp-explanation .csp-header {
+    order: 0 !important;
+}
+
+.csp-explanation .savage-mode-control {
+    order: 1 !important;
+}
+
+.csp-explanation .csp-grid {
+    order: 2 !important;
+}
+
+.csp-explanation .creator-branding {
+    order: 3 !important;
+}
+
+
+/* ===== THREE-COLUMN AI GAME DASHBOARD ===== */
+
+.container {
+    width: min(1600px, 96%) !important;
+}
+
+.game-layout {
+    display: grid !important;
+    grid-template-columns:
+        minmax(220px, 0.78fr)
+        minmax(420px, 1.65fr)
+        minmax(250px, 0.9fr) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+}
+
+/* Left AI Thinking Command Center */
+.thinking-card {
+    min-width: 0;
+    align-self: stretch;
+    padding: 22px 17px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(124, 58, 237, 0.2), transparent 60%),
+        linear-gradient(160deg, #172b49, #171d35);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.thinking-card .csp-explanation-message {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 260px;
+    margin: 0 !important;
+    padding: 18px 14px !important;
+    border: none !important;
+    border-left: 4px solid #22d3ee !important;
+    border-radius: 12px !important;
+    background: rgba(30, 41, 70, 0.8) !important;
+    box-shadow: none !important;
+}
+
+.thinking-card .explanation-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.thinking-card .explanation-heading strong {
+    color: #67e8f9 !important;
+    font-size: 13px !important;
+    letter-spacing: 1px;
+}
+
+.thinking-card .explanation-tag {
+    margin-left: 0;
+    font-size: 9px;
+}
+
+.thinking-card #csp-message {
+    color: #e2e8f0 !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the board and controls fitting their columns */
+.board-card,
+.controls-card {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.board {
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive layout */
+@media (max-width: 1050px) {
+    .game-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important;
+    }
+
+    .thinking-card {
+        grid-column: 1 / -1;
+    }
+
+    .thinking-card .csp-explanation-message {
+        min-height: 150px;
+    }
+}
+
+@media (max-width: 650px) {
+    .game-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .thinking-card {
+        grid-column: auto;
+    }
+
+    .thinking-card .csp-explanation-message {
+        min-height: 130px;
+    }
+}
+

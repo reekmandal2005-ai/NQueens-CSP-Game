@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+frontend/*_backup.js
+frontend/*_before_*.js
+frontend/*_before_*.html
+frontend/*_before_*.css
+
+# Ignore backup files in all frontend folders
+**/*_backup.js
+**/*_before_*.js
+**/*_before_*.html
+**/*_before_*.css
